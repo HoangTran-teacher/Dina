@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khủng Long Né Thiên Thạch</title>
+<style>
+:root{--ink:#2a1b4a;--gold:#ffc83d;--card:#fff8ee;--ok:#2fa84f;--bad:#e0483e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:"Baloo 2","Nunito","Segoe UI",system-ui,sans-serif;background:#150c33;color:var(--ink);display:flex;justify-content:center}
+#app{position:relative;width:100%;max-width:560px;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.hud{display:flex;align-items:center;gap:12px;padding:6px 10px;background:#150c33;color:#fff;font-weight:800;font-size:16px;flex:0 0 auto}
+.hud .sp{flex:1}
+.hud button{border:0;background:#3a2a7a;color:#fff;border-radius:10px;font-size:16px;padding:4px 10px;cursor:pointer}
+#sky{position:relative;flex:0 0 38%;min-height:190px;overflow:hidden;background:linear-gradient(#12081c 0%,#3a0d2a 30%,#8a2418 66%,#ff8a2b 100%)}
+#vol{position:absolute;inset:0;width:100%;height:100%}
+.sm{fill:#2b1a22;opacity:0;transform-box:fill-box;transform-origin:center;animation:smk 4.2s ease-out infinite}
+@keyframes smk{0%{transform:translate(0,0) scale(.5);opacity:.9}100%{transform:translate(var(--sx,0px),-95px) scale(2.6);opacity:0}}
+.lx{animation:lx var(--t,2.2s) linear var(--d,0s) infinite}
+.ly{animation:ly var(--t,2.2s) linear var(--d,0s) infinite}
+@keyframes lx{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+@keyframes ly{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.15,.7,.4,1);opacity:1}45%{transform:translateY(calc(var(--h)*-1));animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:translateY(38px);opacity:0}}
+.lf{stroke-dasharray:12 8;animation:lf 1s linear infinite}
+@keyframes lf{to{stroke-dashoffset:-20}}
+.crater{animation:pls 1.4s ease-in-out infinite alternate}
+@keyframes pls{from{opacity:.75}to{opacity:1}}
+.em{position:absolute;bottom:14%;width:4px;height:4px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px #ff7a1a;opacity:0;animation:emb 5s linear infinite}
+@keyframes emb{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x,20px),-230px);opacity:0}}
+#ground{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#ff7a1a 0 2px,#3d2429 2px 26%,#26151a 26%);box-shadow:0 -4px 16px rgba(255,106,26,.55)}
+#ground svg{position:absolute;inset:0;width:100%;height:100%}
+.dino{position:absolute;bottom:15%;transform:translateX(-50%);line-height:0;user-select:none}
+.dino svg{width:clamp(80px,24vw,120px);height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.dino:nth-of-type(3) svg{transform:scaleX(-1)}
+.dino.hop{animation:hop .5s}
+.dino.dead{font-size:clamp(34px,10vw,48px);line-height:1}
+@keyframes hop{0%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-38px)}}
+#meteor{position:absolute;left:0;top:0;font-size:54px;line-height:1;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 12px #ffb347);display:none}
+.fx{position:absolute;transform:translate(-50%,-50%);pointer-events:none;line-height:1;animation:pop .8s forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}50%{transform:translate(-50%,-50%) scale(1.3)}100%{transform:translate(-50%,-50%) scale(1.7);opacity:0}}
+.fl{position:absolute;transform:translateX(-50%);font-weight:800;font-size:22px;color:#ffe27a;text-shadow:0 2px 0 #3a2a7a;animation:flt 1s forwards;pointer-events:none}
+@keyframes flt{to{transform:translate(-50%,-50px);opacity:0}}
+#sky.shake{animation:shk .4s}
+@keyframes shk{0%,100%{transform:translate(0)}25%{transform:translate(-8px,4px)}50%{transform:translate(8px,-4px)}75%{transform:translate(-6px,2px)}}
+#card{flex:1;min-height:0;background:var(--card);border-radius:20px 20px 0 0;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.bar{height:10px;border-radius:6px;background:#e4d9f5;overflow:hidden;flex:0 0 auto}
+.bar i{display:block;height:100%;width:100%;background:var(--ok)}
+#qt{align-self:center;background:#7a3fb0;color:#fff;border-radius:99px;padding:2px 14px;font-weight:800;font-size:13px;text-align:center}
+#qp{display:flex;justify-content:center}
+#qp .pic{height:min(19vh,112px);width:auto;max-width:100%}
+#qp .pic.wide{height:auto;width:min(100%,300px)}
+.ctx{text-align:center;color:#6a5a8a;font-weight:700;font-size:clamp(13px,3.8vw,16px)}
+.ttl{text-align:center;font-weight:800;font-size:clamp(18px,5.2vw,24px);line-height:1.2}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:3px solid #ddd0f5;background:#fff;border-radius:16px;padding:9px 10px;font:inherit;font-weight:800;font-size:clamp(17px,5vw,22px);color:var(--ink);cursor:pointer}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:#d9f5de;border-color:var(--ok)}
+.opt.bad{background:#fde0dd;border-color:var(--bad)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt.pc{padding:5px;display:flex;align-items:center;justify-content:center}
+.opt.pc .pic{width:100%;height:auto}
+.line,.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.line{min-height:50px;border:3px dashed #cbbbee;border-radius:14px;padding:6px;margin-bottom:6px}
+.chip,.tok{border-radius:12px;padding:6px 12px;font:inherit;font-weight:800;font-size:clamp(16px,4.6vw,20px);color:var(--ink)}
+.chip{border:3px solid #9b72d6;background:#fff;box-shadow:0 3px 0 #9b72d6;cursor:pointer}
+.chip.used{visibility:hidden}
+.chip.shake{animation:shk .3s;border-color:var(--bad);box-shadow:0 3px 0 var(--bad)}
+.tok{background:#d9f5de;border:3px solid var(--ok)}
+.spk{align-self:center;width:84px;height:84px;font-size:42px;border:0;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 5px 0 #c98f0a}
+.spk:active{transform:translateY(3px);box-shadow:0 2px 0 #c98f0a}
+.bub{background:#ece3fb;border-radius:14px;padding:10px 14px;font-weight:800;font-size:clamp(16px,4.6vw,20px);text-align:center}
+#fb{min-height:24px;text-align:center;font-weight:800;font-size:clamp(14px,4vw,17px)}
+#fb.good{color:var(--ok)}#fb.badf{color:var(--bad)}
+.ov{position:absolute;inset:0;background:rgba(21,12,51,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:18px;z-index:10;overflow:auto}
+.ov h1{margin:0;font-size:clamp(26px,8vw,38px);line-height:1.1}
+.ov p{margin:0;font-weight:700;max-width:440px;line-height:1.35}
+.hidden{display:none!important}
+.btn{border:0;background:var(--gold);color:var(--ink);font:inherit;font-weight:800;font-size:22px;border-radius:18px;padding:12px 30px;box-shadow:0 6px 0 #c98f0a;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c98f0a}
+.rv{font-size:14px;text-align:left;background:#2a1b5a;border-radius:12px;padding:8px 12px;max-width:440px;width:100%}
+.rv div{margin:3px 0}
+.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
+#pick{display:flex;flex-direction:column;gap:6px;align-items:center}
+.prow{display:flex;align-items:center;gap:5px}
+.prow>b{width:20px;color:#ffe27a;font-size:18px}
+.spc{width:58px;border:3px solid #4a3a8a;background:#2a1b5a;border-radius:12px;padding:2px 2px 3px;color:#fff;font:inherit;font-size:10px;font-weight:800;cursor:pointer;line-height:1.1}
+.spc svg{width:100%;height:auto;display:block}
+.spc.sel{border-color:var(--gold);background:#5a3aa0;box-shadow:0 0 10px rgba(255,200,61,.6)}
+.btn2{border:0;background:#3a2a7a;color:#fff;font:inherit;font-weight:800;font-size:15px;border-radius:12px;padding:6px 14px;cursor:pointer}
+#sqn{font-size:14px;color:#ffe27a;font-weight:800;min-height:18px}
+</style>
+</head>
+<body>
+<div id="app">
+ <header class="hud"><div>☄️ <span id="wv">0</span>/<span id="wt">20</span></div><div>⭐ <span id="sc">0</span></div><div id="st"></div><div class="sp"></div><button id="pz" aria-label="Tạm dừng">⏸</button><button id="mu" aria-label="Bật tắt âm thanh">🔊</button></header>
+ <section id="sky">
+  <svg id="vol" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+   <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffb347" stop-opacity=".8"/><stop offset=".5" stop-color="#ff5a1f" stop-opacity=".3"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#85504a"/><stop offset="1" stop-color="#2e1a20"/></linearGradient>
+    <filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+   </defs>
+   <circle cx="200" cy="84" r="170" fill="url(#glow)"/>
+   <path d="M0 220V150L50 118L100 158L140 140L170 220Z" fill="#2a1230"/><path d="M400 220V140L352 112L300 156L262 138L230 220Z" fill="#2a1230"/>
+   <g fill="#1c0f16" opacity=".9"><circle cx="168" cy="22" r="26"/><circle cx="204" cy="14" r="32"/><circle cx="242" cy="22" r="25"/><circle cx="188" cy="40" r="20"/><circle cx="224" cy="42" r="20"/></g>
+   <ellipse cx="205" cy="52" rx="62" ry="12" fill="#ff6a1a" opacity=".22"/>
+   <g transform="translate(200 78)"><circle class="sm" r="14" style="--sx:-14px"/><circle class="sm" r="16" style="--sx:10px;animation-delay:-1.4s"/><circle class="sm" r="12" style="--sx:-4px;animation-delay:-2.8s"/><circle class="sm" r="15" style="--sx:18px;animation-delay:-.7s"/></g>
+   <path d="M20 220L166 90Q200 78 234 90L380 220Z" fill="url(#vg)"/>
+   <path d="M190 90Q176 124 186 152Q170 192 148 220M212 90Q228 126 216 160Q234 198 262 220M201 92Q198 132 204 172L208 220" stroke="#ffb347" stroke-width="9" fill="none" stroke-linecap="round" filter="url(#bl)" opacity=".85"/>
+   <path class="lf" d="M190 90Q176 124 186 152Q170 192 148 220M212 90Q228 126 216 160Q234 198 262 220M201 92Q198 132 204 172L208 220" stroke="#ff6a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <ellipse class="crater" cx="200" cy="88" rx="36" ry="9" fill="#ff7a1a"/><ellipse class="crater" cx="200" cy="87" rx="26" ry="5.5" fill="#ffd25a"/>
+   <g transform="translate(200 86)">
+    <g class="lx" style="--dx:-70px;--t:2.2s;--d:0s;--h:78px"><circle class="ly" r="3.5" fill="#ffcf5a"/></g>
+    <g class="lx" style="--dx:-34px;--t:1.8s;--d:-.5s;--h:96px"><circle class="ly" r="3" fill="#ff7a1a"/></g>
+    <g class="lx" style="--dx:-12px;--t:2.4s;--d:-1.1s;--h:110px"><circle class="ly" r="4" fill="#ffd25a"/></g>
+    <g class="lx" style="--dx:20px;--t:2s;--d:-.3s;--h:100px"><circle class="ly" r="3" fill="#ffcf5a"/></g>
+    <g class="lx" style="--dx:48px;--t:2.3s;--d:-1.5s;--h:84px"><circle class="ly" r="3.5" fill="#ff7a1a"/></g>
+    <g class="lx" style="--dx:76px;--t:2.1s;--d:-.9s;--h:70px"><circle class="ly" r="3" fill="#ffd25a"/></g>
+    <g class="lx" style="--dx:-52px;--t:2.6s;--d:-1.8s;--h:88px"><circle class="ly" r="2.5" fill="#ffcf5a"/></g>
+    <g class="lx" style="--dx:6px;--t:1.9s;--d:-1.3s;--h:118px"><circle class="ly" r="2.5" fill="#fff0a0"/></g>
+    <g class="lx" style="--dx:34px;--t:2.5s;--d:-.1s;--h:92px"><circle class="ly" r="2.5" fill="#ff7a1a"/></g>
+   </g>
+  </svg>
+  <i class="em" style="left:14%;--x:30px"></i><i class="em" style="left:32%;--x:-20px;animation-delay:-1.6s;animation-duration:6s"></i><i class="em" style="left:58%;--x:24px;animation-delay:-3s"></i><i class="em" style="left:74%;--x:-30px;animation-delay:-.8s;animation-duration:4.5s"></i><i class="em" style="left:90%;--x:-14px;animation-delay:-2.4s"></i>
+  <div id="ground"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 18L34 24L58 17L96 27L130 20L170 30M220 22L254 29L290 19L330 28L372 21L400 26M60 34L90 30L120 38M250 36L284 32L318 38" stroke="#ff7a1a" stroke-width="1.6" fill="none" opacity=".75"/></svg></div>
+  <span class="dino" style="left:22%"></span><span class="dino" style="left:50%"></span><span class="dino" style="left:78%"></span>
+  <div id="meteor">☄️</div>
+ </section>
+ <section id="card">
+  <div class="bar"><i id="tb"></i></div>
+  <div id="qt"></div><div id="qp"></div><div class="ctx" id="qc"></div><div class="ttl" id="qh"></div>
+  <div id="body"></div><div id="fb"></div>
+ </section>
+
+ <div id="menu" class="ov">
+  <div style="font-size:46px">🌋☄️🦖</div>
+  <h1>Khủng Long<br>Né Thiên Thạch</h1>
+  <p>Mỗi thiên thạch rơi xuống là một câu hỏi. Trả lời <b>đúng và thật nhanh</b> để cả đàn né kịp! Sai hoặc hết giờ thì một chú sẽ bị trúng. Né được <b id="mw">20</b> viên để thắng.</p>
+  <p style="color:#ffe27a">Chọn 3 chú khủng long của bé:</p>
+  <div id="pick"></div>
+  <div id="sqn"></div>
+  <button class="btn2" id="rnd">🎲 Chọn ngẫu nhiên</button>
+  <p id="best" style="color:#ffe27a"></p>
+  <button class="btn" id="go">▶ Bắt đầu</button>
+ </div>
+ <div id="pause" class="ov hidden"><h1>⏸ Tạm dừng</h1><button class="btn" id="resume">▶ Tiếp tục</button></div>
+ <div id="end" class="ov hidden"><div style="font-size:56px" id="eE"></div><h1 id="eT"></h1><p id="eS"></p><div id="eR" class="rv hidden"></div><button class="btn" id="again">🔁 Chơi lại</button><button class="btn2" id="tomenu">🦖 Đổi khủng long</button></div>
+</div>
+
+<script src="words.js"></script>
+<script>
+'use strict';
+const WAVES=20; /* số viên thiên thạch cần né để thắng */
+const $=s=>document.querySelector(s);
+const sky=$('#sky'),met=$('#meteor'),body=$('#body'),fb=$('#fb'),tb=$('#tb'),dinos=[...document.querySelectorAll('.dino')];
+let G=null,last=0,A=null,muted=false,best=0;
+try{best=+localStorage.getItem('dino_meteor_best')||0}catch(e){}
+$('#wt').textContent=$('#mw').textContent=WAVES;
+const SP=[
+ {n:'T-Rex',vn:'T-Rex (bạo chúa)',svg:`<svg viewBox="0 0 120 100"><ellipse cx="58" cy="95" rx="38" ry="4.5" fill="rgba(0,0,0,.3)"/><path d="M34 54Q10 56 3 78Q22 70 38 74Z" fill="#4caf50"/><rect x="42" y="68" width="15" height="24" rx="6" fill="#3a9440"/><ellipse cx="50" cy="92" rx="12" ry="5" fill="#3a9440"/><rect x="66" y="68" width="15" height="24" rx="6" fill="#3a9440"/><ellipse cx="75" cy="92" rx="12" ry="5" fill="#3a9440"/><ellipse cx="58" cy="58" rx="32" ry="24" fill="#4caf50"/><ellipse cx="64" cy="68" rx="20" ry="11" fill="#d4ecb0"/><circle cx="46" cy="48" r="4" fill="#3a9440"/><circle cx="60" cy="42" r="3.5" fill="#3a9440"/><circle cx="36" cy="58" r="3" fill="#3a9440"/><path d="M78 48Q88 22 104 24Q117 26 117 40L117 50Q112 55 100 55L84 58Z" fill="#4caf50"/><path d="M92 50L117 49Q115 58 104 59L92 57Z" fill="#3a9440"/><path d="M98 50l3 5 3-5zM106 50l3 5 3-5z" fill="#fff"/><circle cx="99" cy="36" r="5.5" fill="#fff"/><circle cx="100.5" cy="36" r="2.8" fill="#222"/><path d="M82 62q9 1 10 9" stroke="#3a9440" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`},
+ {n:'Tricera',vn:'Triceratops (ba sừng)',svg:`<svg viewBox="0 0 120 100"><ellipse cx="58" cy="95" rx="38" ry="4.5" fill="rgba(0,0,0,.3)"/><path d="M28 66Q6 66 3 82Q18 76 32 80Z" fill="#6aa5d8"/><rect x="32" y="74" width="14" height="18" rx="6" fill="#4a86b8"/><rect x="46" y="74" width="14" height="18" rx="6" fill="#4a86b8"/><rect x="70" y="74" width="14" height="18" rx="6" fill="#4a86b8"/><rect x="84" y="74" width="14" height="18" rx="6" fill="#4a86b8"/><ellipse cx="58" cy="66" rx="35" ry="22" fill="#6aa5d8"/><ellipse cx="60" cy="75" rx="24" ry="9" fill="#cfe6f6"/><circle cx="84" cy="50" r="25" fill="#f08a4b" stroke="#c9602a" stroke-width="3"/><g fill="#fff4d6"><circle cx="84" cy="27" r="3.5"/><circle cx="67" cy="33" r="3.5"/><circle cx="102" cy="33" r="3.5"/><circle cx="62" cy="50" r="3.5"/></g><ellipse cx="98" cy="64" rx="19" ry="14" fill="#6aa5d8"/><path d="M88 54L94 20L99 54Z" fill="#fff4d6" stroke="#cdb98a" stroke-width="1.2"/><path d="M100 56L117 30L109 60Z" fill="#fff4d6" stroke="#cdb98a" stroke-width="1.2"/><path d="M110 64L120 58L117 70Z" fill="#fff4d6" stroke="#cdb98a" stroke-width="1.2"/><circle cx="102" cy="60" r="4.5" fill="#fff"/><circle cx="103.2" cy="60" r="2.3" fill="#222"/></svg>`},
+ {n:'Stego',vn:'Stegosaurus (kiếm long)',svg:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="95" rx="40" ry="4.5" fill="rgba(0,0,0,.3)"/>${[28,40,52,64,76,88].map((x,i)=>{const h=[16,24,30,28,22,14][i],y=66-22*Math.sqrt(1-((x-60)/36)**2)+3;return `<path d="M${x-6.5} ${y.toFixed(1)}L${x} ${(y-h).toFixed(1)}L${x+6.5} ${y.toFixed(1)}Z" fill="#ff9f5a" stroke="#d9772e" stroke-width="1.5" stroke-linejoin="round"/>`}).join('')}<path d="M26 66Q4 62 0 76Q14 84 30 78Z" fill="#9b7fd1"/><path d="M6 71L0 60L13 67ZM15 75L11 64L21 71Z" fill="#fff4d6"/><rect x="34" y="72" width="13" height="20" rx="6" fill="#7e62b6"/><rect x="48" y="74" width="13" height="18" rx="6" fill="#7e62b6"/><rect x="72" y="74" width="13" height="18" rx="6" fill="#7e62b6"/><rect x="86" y="72" width="13" height="20" rx="6" fill="#7e62b6"/><ellipse cx="60" cy="66" rx="37" ry="22" fill="#9b7fd1"/><ellipse cx="62" cy="75" rx="26" ry="8" fill="#e0d5f4"/><path d="M86 54Q98 56 102 66L94 80L82 74Z" fill="#9b7fd1"/><ellipse cx="104" cy="72" rx="14" ry="9" fill="#9b7fd1"/><circle cx="107" cy="69" r="3.8" fill="#fff"/><circle cx="108" cy="69" r="1.9" fill="#222"/></svg>`},
+ {n:'Brachio',vn:'Brachiosaurus (cổ dài)',svg:`<svg viewBox="0 0 120 100"><ellipse cx="58" cy="95" rx="40" ry="4.5" fill="rgba(0,0,0,.3)"/><path d="M28 66Q6 70 2 86Q22 84 34 78Z" fill="#f2b84b"/><rect x="32" y="66" width="14" height="26" rx="6" fill="#d99a2b"/><rect x="46" y="66" width="14" height="26" rx="6" fill="#d99a2b"/><rect x="70" y="66" width="14" height="26" rx="6" fill="#d99a2b"/><rect x="84" y="66" width="14" height="26" rx="6" fill="#d99a2b"/><ellipse cx="60" cy="62" rx="36" ry="21" fill="#f2b84b"/><ellipse cx="62" cy="71" rx="25" ry="7" fill="#fbe3a6"/><circle cx="44" cy="54" r="4" fill="#d99a2b"/><circle cx="58" cy="50" r="3.5" fill="#d99a2b"/><circle cx="72" cy="56" r="3" fill="#d99a2b"/><path d="M82 58Q104 54 102 30" stroke="#f2b84b" stroke-width="17" fill="none" stroke-linecap="round"/><ellipse cx="107" cy="17" rx="12" ry="8.5" fill="#f2b84b"/><circle cx="110" cy="14" r="3.6" fill="#fff"/><circle cx="111" cy="14" r="1.8" fill="#222"/></svg>`},
+ {n:'Anky',vn:'Ankylosaurus (bọc giáp)',svg:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="95" rx="42" ry="4.5" fill="rgba(0,0,0,.3)"/><path d="M26 72Q10 72 6 80L28 82Z" fill="#b5835a"/><circle cx="7" cy="76" r="9.5" fill="#8a5a35"/><rect x="34" y="78" width="13" height="14" rx="6" fill="#8a5a35"/><rect x="48" y="78" width="13" height="14" rx="6" fill="#8a5a35"/><rect x="72" y="78" width="13" height="14" rx="6" fill="#8a5a35"/><rect x="86" y="78" width="13" height="14" rx="6" fill="#8a5a35"/><path d="M20 82Q22 38 60 36Q100 38 102 82Z" fill="#b5835a"/><g fill="#8a5a35"><circle cx="38" cy="54" r="5.5"/><circle cx="54" cy="46" r="5.5"/><circle cx="70" cy="46" r="5.5"/><circle cx="86" cy="54" r="5.5"/><circle cx="32" cy="68" r="5.5"/><circle cx="48" cy="60" r="5.5"/><circle cx="64" cy="58" r="5.5"/><circle cx="80" cy="62" r="5.5"/><circle cx="94" cy="70" r="5.5"/></g><path d="M18 74L10 70L20 66ZM104 70L112 66L106 76Z" fill="#fff4d6"/><ellipse cx="108" cy="76" rx="12" ry="9.5" fill="#b5835a"/><path d="M98 68L94 60L102 64ZM104 66L102 58L109 64Z" fill="#8a5a35"/><circle cx="112" cy="73" r="3.6" fill="#fff"/><circle cx="113" cy="73" r="1.8" fill="#222"/></svg>`}
+];
+let SQUAD=[0,1,2];
+try{const s=JSON.parse(localStorage.getItem('dino_squad'));if(Array.isArray(s)&&s.length===3&&s.every(i=>SP[i]))SQUAD=s}catch(e){}
+function paintDinos(){dinos.forEach((d,i)=>{d.innerHTML=SP[SQUAD[i]].svg;d.className='dino'})}
+function buildPicker(){
+ const P=$('#pick');P.innerHTML='';
+ for(let r=0;r<3;r++){const row=document.createElement('div');row.className='prow';const l=document.createElement('b');l.textContent=r+1;row.append(l);
+  SP.forEach((s,k)=>{const b=document.createElement('button');b.className='spc'+(SQUAD[r]===k?' sel':'');b.innerHTML=s.svg+'<span>'+s.n+'</span>';b.setAttribute('aria-label',s.vn);
+   b.onclick=()=>{SQUAD[r]=k;savePick()};row.append(b)});P.append(row)}
+ $('#sqn').textContent=SQUAD.map(i=>SP[i].vn).join(' • ')}
+function savePick(){try{localStorage.setItem('dino_squad',JSON.stringify(SQUAD))}catch(e){}buildPicker();paintDinos()}
+
+
+/* ---------- Âm thanh ---------- */
+const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function speak(t){if(!canSpeak||muted)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;const v=speechSynthesis.getVoices().find(x=>/^en[-_]/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const stopSpeak=()=>{if(canSpeak)try{speechSynthesis.cancel()}catch(e){}};
+function tone(f,d,type,g,delay=0){const t=A.currentTime+delay,o=A.createOscillator(),v=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(A.destination);o.start(t);o.stop(t+d)}
+function snd(k){if(muted)return;try{A=A||new(window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended')A.resume();
+ if(k=='ok'){tone(660,.12,'sine',.2);tone(990,.18,'sine',.2,.1)}
+ else if(k=='bad'){tone(180,.3,'sawtooth',.15)}
+ else if(k=='boom'){tone(90,.5,'square',.25);tone(60,.6,'sawtooth',.2,.05)}
+ else if(k=='tick'){tone(880,.06,'sine',.1)}}catch(e){}}
+
+/* ---------- Hiệu ứng ---------- */
+const later=(f,ms)=>{const g=G;setTimeout(()=>{if(G===g)f()},ms)};
+function setMeteor(x,y,s){G.mx=x;G.my=y;G.ms=s;met.style.transform=`translate(${x-27}px,${y-27}px) scale(${s})`}
+function fx(e,x,y,size){const d=document.createElement('div');d.className='fx';d.textContent=e;d.style.cssText=`left:${x}px;top:${y}px;font-size:${size||54}px`;sky.append(d);setTimeout(()=>d.remove(),850)}
+function floatTxt(t,x,y){const d=document.createElement('div');d.className='fl';d.textContent=t;d.style.cssText=`left:${x}px;top:${y}px`;sky.append(d);setTimeout(()=>d.remove(),1050)}
+function tween(ex,ey,es,dur,cb){G.tw={sx:G.mx,sy:G.my,ss:G.ms,ex,ey,es,t:0,dur,cb}}
+const hud=()=>{$('#wv').textContent=Math.min(G.wave,WAVES);$('#sc').textContent=G.score;$('#st').textContent=G.streak>1?'🔥×'+G.streak:''};
+
+/* ---------- Vòng lặp ---------- */
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(64,now-(last||now));last=now;if(!G||G.paused)return;
+ if(G.phase==='fall'){G.t+=dt;const p=Math.min(1,G.t/G.T);
+  setMeteor(G.sx+(G.tx-G.sx)*p,G.sy+(G.ty-G.sy)*p,.65+.5*p);
+  tb.style.width=(100*(1-p))+'%';tb.style.background=p>.7?'var(--bad)':p>.45?'#f5a524':'var(--ok)';
+  if(p>=1)finish(false,'Hết giờ!')}
+ else if(G.tw){const w=G.tw;w.t+=dt;const k=Math.min(1,w.t/w.dur),e=k*k;
+  setMeteor(w.sx+(w.ex-w.sx)*e,w.sy+(w.ey-w.sy)*e,w.ss+(w.es-w.ss)*e);
+  if(k>=1){G.tw=null;w.cb()}}}
+requestAnimationFrame(loop);
+
+/* ---------- Câu hỏi ---------- */
+function pickQuestion(){let q,n=0;do{q=makeQuestion();n++}while(G.recent.includes(q.id)&&n<30);G.recent.push(q.id);if(G.recent.length>10)G.recent.shift();return q}
+function mkBtn(cls,txt){const b=document.createElement('button');b.className=cls;if(txt!=null)b.textContent=txt;return b}
+function reveal(){body.querySelectorAll('.opt').forEach(x=>{if(x.dataset.ok)x.classList.add('ok')})}
+function pickOpt(b,ok){if(G.phase!=='fall')return;b.classList.add(ok?'ok':'bad');if(!ok)reveal();finish(ok,'Sai rồi!')}
+function render(q){
+ $('#qt').textContent=q.type;const qp=$('#qp');qp.innerHTML='';
+ $('#qc').textContent=q.ctx||'';$('#qh').textContent=q.title||'';body.innerHTML='';body.className='';
+ if(q.kind==='listen'){
+  if(canSpeak){const s=mkBtn('spk','🔊');s.setAttribute('aria-label','Nghe lại');s.onclick=()=>speak(q.say);qp.append(s)}
+  else{const d=document.createElement('div');d.className='bub';d.textContent=q.say;qp.append(d)}
+ }else if(q.pic)qp.innerHTML=q.pic;
+ if(q.kind==='sort'){
+  body.className='sortw';const line=document.createElement('div'),chips=document.createElement('div');line.className='line';chips.className='chips';
+  let order;do{order=shuf(q.units)}while(q.units.length>1&&order.join(' ')===q.units.join(' '));let pos=0;
+  order.forEach(w=>{const c=mkBtn('chip',w);c.onclick=()=>{if(G.phase!=='fall')return;
+   if(w===q.units[pos]){c.classList.add('used');c.disabled=true;const t=document.createElement('span');t.className='tok';t.textContent=w;line.append(t);pos++;snd('tick');if(pos===q.units.length)finish(true)}
+   else{c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');G.t=Math.min(G.T*.97,G.t+G.T*.08);snd('bad')}};chips.append(c)});
+  body.append(line,chips);
+ }else{
+  const isP=q.kind==='listen';body.className=isP?'pgrid':'opts';
+  q.o.forEach(o=>{const b=mkBtn(isP?'opt pc':'opt');if(isP)b.innerHTML=o.h;else b.textContent=o.h;if(o.ok)b.dataset.ok=1;b.onclick=()=>pickOpt(b,o.ok);body.append(b)});
+ }}
+
+/* ---------- Vòng chơi ---------- */
+function start(){stopSpeak();G={wave:0,score:0,streak:0,okc:0,alive:[1,1,1],miss:[],recent:[],phase:'idle',paused:false,t:0,T:1,tw:null,q:null,qn:0,mx:0,my:0,ms:1};
+ paintDinos();['#menu','#end','#pause'].forEach(s=>$(s).classList.add('hidden'));next()}
+function next(){
+ if(G.wave>=WAVES)return end(true);
+ G.wave++;const q=pickQuestion();G.q=q;G.qn++;render(q);hud();fb.textContent='';fb.className='';
+ const al=G.alive.map((a,i)=>a?i:-1).filter(i=>i>=0),i=pick(al),r=sky.getBoundingClientRect(),d=dinos[i].getBoundingClientRect();
+ G.ti=i;G.tx=d.left-r.left+d.width/2;G.ty=d.top-r.top+d.height*.3;G.sw=r.width;G.sx=Math.min(G.tx+r.width*.2,r.width-20);G.sy=-40;
+ G.T=Math.max(6,13-(G.wave-1)*.36)*q.tm*1000;G.t=0;G.phase='fall';met.style.display='block';setMeteor(G.sx,G.sy,.65);tb.style.width='100%';tb.style.background='var(--ok)';
+ if(q.kind==='listen'){const n=G.qn;setTimeout(()=>{if(G&&G.qn===n&&G.phase==='fall'&&!G.paused)speak(q.say)},400)}}
+function finish(ok,why){
+ if(!G||G.phase!=='fall')return;G.phase='tween';stopSpeak();body.querySelectorAll('button').forEach(b=>b.disabled=true);
+ const q=G.q,p=Math.min(1,G.t/G.T);
+ if(ok){
+  const pts=10+Math.round((1-p)*10)+Math.min(G.streak,5)*2;G.score+=pts;G.streak++;G.okc++;hud();
+  fb.className='good';fb.textContent=`✅ Né được rồi! +${pts}`;snd('ok');floatTxt('+'+pts,G.tx,G.ty-30);
+  dinos.forEach((d,i)=>{if(G.alive[i]){d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop')}});
+  const i=G.ti,dx=(i==0?.36:i==2?.64:pick([.36,.64]))*G.sw;
+  tween(dx,G.ty+8,.8,450,()=>{fx('💨',G.mx,G.my+6,46);met.style.display='none';later(next,950)});
+ }else{
+  G.streak=0;hud();G.miss.push({rv:q.rv,ans:q.ans});fb.className='badf';fb.textContent=`❌ ${why} Đáp án đúng: ${q.ans}`;snd('bad');
+  tween(G.tx,G.ty,.95,350,()=>{
+   fx('💥',G.tx,G.ty-6,72);snd('boom');sky.classList.add('shake');setTimeout(()=>sky.classList.remove('shake'),450);met.style.display='none';
+   const i=G.ti,d=dinos[i];G.alive[i]=0;setTimeout(()=>{d.textContent='🦴';d.classList.add('dead')},250);hud();
+   if(!G.alive.some(Boolean))later(()=>end(false),1800);else later(next,2300)});
+ }}
+function end(win){
+ G.phase='end';const alive=G.alive.filter(Boolean).length;
+ if(G.score>best){best=G.score;try{localStorage.setItem('dino_meteor_best',best)}catch(e){}}
+ $('#eE').textContent=win?'🏆':'🦴';
+ $('#eT').textContent=win?'Cả đàn đã sống sót!':'Khủng long tuyệt chủng rồi…';
+ $('#eS').textContent=`${win?'⭐'.repeat(alive)+' ':''}Né được ${G.okc}/${WAVES} viên • Điểm: ${G.score} • Kỷ lục: ${best}`;
+ const R=$('#eR');R.innerHTML='';if(G.miss.length){R.classList.remove('hidden');const h=document.createElement('div');h.innerHTML='<b>Ôn lại các câu sai:</b>';R.append(h);
+  G.miss.slice(0,6).forEach(m=>{const d=document.createElement('div');d.textContent='• '+m.rv+' → '+m.ans;R.append(d)})}else R.classList.add('hidden');
+ $('#end').classList.remove('hidden')}
+
+/* ---------- Nút điều khiển ---------- */
+function pauseGame(){if(G&&G.phase==='fall'&&!G.paused){G.paused=true;stopSpeak();$('#pause').classList.remove('hidden')}}
+$('#go').onclick=start;$('#again').onclick=start;
+$('#rnd').onclick=()=>{SQUAD=shuf([0,1,2,3,4]).slice(0,3);savePick()};
+$('#tomenu').onclick=()=>{$('#end').classList.add('hidden');$('#menu').classList.remove('hidden');$('#best').textContent=best?`🏅 Kỷ lục: ${best} điểm`:''};
+$('#pz').onclick=pauseGame;
+$('#resume').onclick=()=>{if(G){G.paused=false;$('#pause').classList.add('hidden')}};
+$('#mu').onclick=()=>{muted=!muted;$('#mu').textContent=muted?'🔇':'🔊';if(muted)stopSpeak()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
+addEventListener('keydown',e=>{if(!G||G.phase!=='fall'||G.paused)return;const n=+e.key;if(n>=1&&n<=3){const b=body.querySelectorAll('.opt')[n-1];if(b)b.click()}});
+$('#best').textContent=best?`🏅 Kỷ lục: ${best} điểm`:'';
+buildPicker();paintDinos();
+</script>
+</body>
+</html>
